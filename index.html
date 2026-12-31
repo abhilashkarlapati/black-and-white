@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA — Liquid Glass in White & Black</title>
+<meta name="description" content="An Apple-inspired monochrome showcase crafted with adaptive white and black liquid glass and 60fps spatial motion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<!-- Scroll progress bar -->
+<div class="scroll-rail" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+
+<!-- Spatial spring cursor (fine pointer only) -->
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- Floating Apple Liquid Glass Navigation -->
+<header class="apple-nav glass-light" id="navbar">
+  <a href="#top" class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span>AURA</span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    <a href="#overview" data-section="overview">Overview</a>
+    <a href="#glass" data-section="glass">Liquid Glass</a>
+    <a href="#bento" data-section="bento">Architecture</a>
+    <a href="#specs" data-section="specs">Specs</a>
+  </nav>
+  <a href="#reserve" class="nav-cta magnetic"><span>Reserve</span></a>
+</header>
+
+<main id="top">
+  <!-- CHAPTER 1: LUMINOUS WHITE HERO -->
+  <section id="overview" class="hero-section theme-light">
+    <canvas id="waves" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-badge glass-light hero-anim-up">
+        <span class="dot-live"></span>
+        <span>Series I · Optical Liquid Glass</span>
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="mask"><span class="line-in d1">Pure white.</span></span>
+        <span class="mask"><span class="line-in d2">Deep black.</span></span>
+      </h1>
+
+      <p class="hero-sub hero-fade d3">
+        A study in contrast and fluid refraction. Designed with Apple-grade clarity, frosted optical glass, and sixty-frame spring physics.
+      </p>
+
+      <div class="hero-actions hero-fade d4">
+        <a href="#glass" class="pill-btn solid-black magnetic"><span>Explore Liquid Glass</span></a>
+        <a href="#bento" class="pill-btn glass-btn magnetic"><span>Compare White & Black</span></a>
+      </div>
+
+      <!-- Spatial 3D Liquid Glass Centerpiece -->
+      <div class="hero-stage hero-fade d5">
+        <div class="finish-switch glass-light" role="group" aria-label="Surface finish">
+          <button type="button" class="finish-btn is-active" data-set-finish="white">White</button>
+          <button type="button" class="finish-btn" data-set-finish="black">Black</button>
+        </div>
+
+        <div class="glass-sculpture tilt" id="heroObject" data-tilt="12" data-finish="white">
+          <div class="sculpture-glow"></div>
+          <div class="sculpture-ring outer"></div>
+          <div class="sculpture-ring mid"></div>
+          <div class="sculpture-core glass-lens">
+            <div class="lens-specular"></div>
+            <div class="lens-center">
+              <span class="lens-label">AURA // 01</span>
+              <strong class="lens-title" id="heroFinishLabel">Optical White</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 2: DEEP OBSIDIAN STATEMENT + DARK GLASS CARDS -->
+  <section id="glass" class="dark-chapter theme-dark" data-dark-section>
+    <div class="dark-ambient" aria-hidden="true">
+      <div class="halo h1"></div>
+      <div class="halo h2"></div>
+    </div>
+
+    <div class="container">
+      <div class="statement-wrap" id="statementSection">
+        <span class="kicker">01 · MATERIAL &amp; OPTICS</span>
+        <p class="scroll-statement" id="scrollWords">
+          Sculpted from pure contrast. Frosted white meets obsidian black, bending light across sixty frames of weightless glass.
+        </p>
+      </div>
+
+      <div class="cards-3">
+        <article class="glass-card glass-dark tilt reveal" data-tilt="9">
+          <span class="card-num">01</span>
+          <div class="card-icon-ring" aria-hidden="true"><i></i></div>
+          <h3>Adaptive Refraction</h3>
+          <p>Real-time backdrop blur and layered specular edges shift effortlessly between daylight white and midnight black.</p>
+        </article>
+
+        <article class="glass-card glass-dark tilt reveal" data-tilt="9">
+          <span class="card-num">02</span>
+          <div class="card-icon-ring pulse" aria-hidden="true"><i></i></div>
+          <h3>Fluid Light Waves</h3>
+          <p>Continuous silver silk waves flow behind every surface so translucency feels physically alive as you scroll.</p>
+        </article>
+
+        <article class="glass-card glass-dark tilt reveal" data-tilt="9">
+          <span class="card-num">03</span>
+          <div class="card-icon-ring spin" aria-hidden="true"><i></i></div>
+          <h3>Spring Precision</h3>
+          <p>Every tilt, magnetic pill, and scroll reveal settles with damped physical inertia—never stiff linear easing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 3: APPLE BENTO GRID (WHITE CANVAS WITH WHITE & BLACK CONTRAST TILES) -->
+  <section id="bento" class="bento-section theme-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="kicker dark">02 · SPATIAL ARCHITECTURE</span>
+        <h2 class="section-title">Precision in every layer.</h2>
+        <p class="section-sub">Two finishes. One unified glass system built for tactile depth.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Wide interactive finish showcase tile -->
+        <article class="bento-tile span-7 glass-panel tilt reveal" id="finishCard" data-tilt="5" data-finish="white">
+          <div class="tile-top">
+            <span class="tile-tag">DUAL FINISH</span>
+            <div class="mini-toggle" role="group" aria-label="Tile finish preview">
+              <button type="button" class="mini-opt is-active" data-set-finish="white">White</button>
+              <button type="button" class="mini-opt" data-set-finish="black">Black</button>
+            </div>
+          </div>
+          <div class="finish-stage">
+            <div class="slab slab-back"></div>
+            <div class="slab slab-front">
+              <span class="slab-shine"></span>
+              <span class="slab-caption" id="tileFinishLabel">CERAMIC WHITE GLASS</span>
+            </div>
+          </div>
+          <h3>Ceramic White &amp; Jet Black</h3>
+          <p>Switch instantly between frosted pearl optics and deep smoked obsidian titanium.</p>
+        </article>
+
+        <!-- High-contrast pure black tile inside white bento -->
+        <article class="bento-tile span-5 tile-black tilt reveal" data-tilt="7" id="springPad">
+          <div class="tile-top">
+            <span class="tile-tag light">SPRING TETHER</span>
+            <span class="mono-stat">60 FPS</span>
+          </div>
+          <div class="spring-arena">
+            <div class="spring-target"></div>
+            <div class="spring-orb" id="springOrb"></div>
+          </div>
+          <h3>Elastic Physics</h3>
+          <p>Move across the pad. The glass core tracks your pointer and snaps cleanly home.</p>
+        </article>
+
+        <!-- Wave reactivity tile -->
+        <article class="bento-tile span-5 glass-panel tilt reveal" data-tilt="7" id="wavePad">
+          <div class="tile-top">
+            <span class="tile-tag">ACOUSTIC WAVE</span>
+            <span class="mono-stat">LIVE</span>
+          </div>
+          <canvas id="miniWave" class="mini-wave" aria-hidden="true"></canvas>
+          <h3>Liquid Harmonics</h3>
+          <p>Monochrome wave ribbons respond dynamically to pointer velocity and motion.</p>
+        </article>
+
+        <!-- Big Apple metrics tile -->
+        <article class="bento-tile span-7 glass-panel tilt reveal" data-tilt="5">
+          <div class="tile-top">
+            <span class="tile-tag">CALIBRATION</span>
+            <span class="mono-stat">SERIES I</span>
+          </div>
+          <div class="metrics-row">
+            <div class="metric"><b data-count="100" data-suffix="%">0%</b><span>Monochrome Purity</span></div>
+            <div class="metric"><b data-count="60" data-suffix="Hz">0Hz</b><span>Spring Loop</span></div>
+            <div class="metric"><b data-count="28" data-suffix="px">0px</b><span>Optical Blur</span></div>
+          </div>
+          <h3>Zero Visual Clutter</h3>
+          <p>Every pixel stays locked to pure white, crisp slate, and absolute black contrast.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 4: SPECS & RESERVE (OBSIDIAN BLACK) -->
+  <section id="specs" class="specs-section theme-dark" data-dark-section>
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="kicker">03 · SPECIFICATIONS</span>
+        <h2 class="section-title white">Designed down to the edge.</h2>
+      </div>
+
+      <div class="specs-grid glass-dark reveal">
+        <div class="spec-item"><span>SURFACE</span><strong>Optical Liquid Glass</strong></div>
+        <div class="spec-item"><span>PALETTE</span><strong>#FFFFFF · #000000</strong></div>
+        <div class="spec-item"><span>MOTION</span><strong>Damped 60fps Springs</strong></div>
+        <div class="spec-item"><span>REFRACTION</span><strong>Dynamic Specular Rim</strong></div>
+      </div>
+
+      <div id="reserve" class="reserve-box glass-dark tilt reveal" data-tilt="4">
+        <span class="kicker">EARLY ACCESS</span>
+        <h2>Experience AURA first.</h2>
+        <p>Join the release list for Series I in Optical White and Obsidian Black.</p>
+        <form id="reserveForm">
+          <input type="email" id="reserveEmail" placeholder="name@icloud.com" required aria-label="Email address">
+          <button type="submit" class="pill-btn solid-white magnetic"><span>Notify Me</span></button>
+        </form>
+        <p class="reserve-msg" id="reserveMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer theme-dark" data-dark-section>
+  <div class="container footer-row">
+    <span>AURA · White &amp; Black Liquid Glass</span>
+    <a href="#top" class="top-link magnetic"><span>Back to top ↑</span></a>
+  </div>
+</footer>
+
+<script src="script.js?v=3"></script>
+</body>
+</html>
